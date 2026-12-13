@@ -1,0 +1,27 @@
+$kind: http-request
+name: http://localhost:5000/api/auth/register
+description: ""
+url: http://localhost:5000/api/auth/register
+method: POST
+body:
+  type: json
+  content: "\r
+
+    \r
+
+    {\r
+
+    \  \"fullName\": \"Kiran Kumar\",\r
+
+    \  \"email\": \"kiran.partner2026@example.com\",\r
+
+    \  \"phone\": \"919876543210\",\r
+
+    \  \"password\": \"Kiran@12345\",\r
+
+    \  \"role\": \"PARTNER\",\r
+
+    \  \"licenseNumber\": \"AP09202698765\"\r
+
+    }\r\n"
+order: 1000
