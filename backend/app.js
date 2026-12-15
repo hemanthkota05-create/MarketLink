@@ -4,6 +4,7 @@ const cors = require("cors");
 const helmet = require("helmet");
 
 const authRoutes = require("./routes/authRoutes");
+const deliveryRequestRoutes = require("./routes/deliveryRequestRoutes");
 
 const app = express();
 
@@ -28,5 +29,8 @@ app.get("/api/health", (req, res) => {
 
 // Authentication APIs
 app.use("/api/auth", authRoutes);
+
+// Delivery request APIs
+app.use("/api/delivery-requests", deliveryRequestRoutes);
 
 module.exports = app;
