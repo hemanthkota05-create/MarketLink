@@ -10,10 +10,12 @@ const {
 const {
   createRequest,
   getTraderRequests,
-  getOpenRequests
+  getOpenRequests,
+  updateRequest,
+  deleteRequest
 } = require("../controllers/deliveryRequestController");
 
-// Trader creates a delivery request
+// CREATE
 router.post(
   "/",
   verifyToken,
@@ -21,7 +23,7 @@ router.post(
   createRequest
 );
 
-// Trader views their own requests
+// READ: Trader's own requests
 router.get(
   "/my-requests",
   verifyToken,
@@ -29,12 +31,28 @@ router.get(
   getTraderRequests
 );
 
-// Delivery partner views open requests
+// READ: All open requests for partners
 router.get(
   "/open",
   verifyToken,
   allowRoles("PARTNER"),
   getOpenRequests
+);
+
+// UPDATE
+router.put(
+  "/:id",
+  verifyToken,
+  allowRoles("TRADER"),
+  updateRequest
+);
+
+// DELETE (CANCEL)
+router.delete(
+  "/:id",
+  verifyToken,
+  allowRoles("TRADER"),
+  deleteRequest
 );
 
 module.exports = router;

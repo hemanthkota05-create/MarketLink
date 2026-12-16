@@ -924,3 +924,192 @@
     gap: 10px;
   }
 }
+
+/* Success message */
+.requests-success {
+  background: #dcfce7;
+  color: #166534;
+  padding: 13px 16px;
+  border-radius: 8px;
+  margin: 18px 0;
+  font-weight: 600;
+}
+
+/* Request action buttons */
+.request-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.edit-request-btn,
+.cancel-request-btn,
+.edit-save-btn,
+.edit-cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 17px;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.edit-request-btn {
+  background: #e0edff;
+  color: #1d4ed8;
+}
+
+.edit-request-btn:hover {
+  background: #bfdbfe;
+}
+
+.cancel-request-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.cancel-request-btn:hover {
+  background: #fecaca;
+}
+
+.edit-request-btn:disabled,
+.cancel-request-btn:disabled,
+.edit-save-btn:disabled,
+.edit-cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Edit modal */
+.edit-request-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.edit-request-modal {
+  background: #ffffff;
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.edit-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 15px;
+}
+
+.edit-modal-header span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.edit-modal-header h2 {
+  margin: 6px 0 0;
+  color: #172554;
+}
+
+.close-edit-btn {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 7px;
+  padding: 8px;
+  cursor: pointer;
+  color: #334155;
+}
+
+.edit-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.edit-form-grid .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.edit-form-grid .form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.edit-form-grid .form-group input,
+.edit-form-grid .form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+  background: #ffffff;
+}
+
+.edit-form-grid .form-group input:focus,
+.edit-form-grid .form-group select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.edit-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.edit-cancel-btn {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.edit-save-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.edit-save-btn:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  .edit-request-modal {
+    padding: 20px;
+  }
+
+  .edit-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .request-actions {
+    flex-direction: column;
+  }
+
+  .request-actions button {
+    width: 100%;
+  }
+}
